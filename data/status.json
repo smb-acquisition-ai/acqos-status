@@ -1,35 +1,35 @@
 {
  "components": {
   "access": {
-   "checkedAt": "2026-12-08T04:30:19Z",
+   "checkedAt": "2026-12-08T18:47:15Z",
    "name": "Sign-in (Cloudflare Access)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 45,
+    "checks": 46,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 45,
+    "checks": 46,
     "percent": 100.0
    }
   },
   "application": {
-   "checkedAt": "2026-12-08T04:30:19Z",
+   "checkedAt": "2026-12-08T18:47:15Z",
    "name": "Acquisition OS application",
    "note": "",
    "state": "outage",
    "uptime30": {
-    "checks": 31,
-    "percent": 54.84
+    "checks": 32,
+    "percent": 53.12
    },
    "uptime90": {
-    "checks": 31,
-    "percent": 54.84
+    "checks": 32,
+    "percent": 53.12
    }
   },
   "database": {
-   "checkedAt": "2026-12-08T04:30:19Z",
+   "checkedAt": "2026-12-08T18:47:15Z",
    "name": "Partnership database",
    "note": "Not verified while the application is unavailable.",
    "state": "unknown",
@@ -43,16 +43,16 @@
    }
   },
   "website": {
-   "checkedAt": "2026-12-08T04:30:19Z",
+   "checkedAt": "2026-12-08T18:47:15Z",
    "name": "Website (jgdesk.com)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 45,
+    "checks": 46,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 45,
+    "checks": 46,
     "percent": 100.0
    }
   }
@@ -101,9 +101,13 @@
   {
    "from": "2026-12-07T13:50:53Z",
    "to": "2026-12-08T04:28:44Z"
+  },
+  {
+   "from": "2026-12-08T04:30:19Z",
+   "to": "2026-12-08T18:45:39Z"
   }
  ],
- "generatedAt": "2026-12-08T04:30:19Z",
+ "generatedAt": "2026-12-08T18:47:15Z",
  "intervalHours": 3,
  "notMonitored": [
   "Company directory",

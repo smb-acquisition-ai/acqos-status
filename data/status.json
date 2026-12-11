@@ -1,58 +1,58 @@
 {
  "components": {
   "access": {
-   "checkedAt": "2026-12-10T14:37:20Z",
+   "checkedAt": "2026-12-11T07:41:00Z",
    "name": "Sign-in (Cloudflare Access)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 49,
+    "checks": 50,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 49,
+    "checks": 50,
     "percent": 100.0
    }
   },
   "application": {
-   "checkedAt": "2026-12-10T14:37:20Z",
+   "checkedAt": "2026-12-11T07:41:00Z",
    "name": "Acquisition OS application",
    "note": "",
-   "state": "outage",
+   "state": "operational",
    "uptime30": {
-    "checks": 35,
-    "percent": 48.57
+    "checks": 36,
+    "percent": 50.0
    },
    "uptime90": {
-    "checks": 35,
-    "percent": 48.57
+    "checks": 36,
+    "percent": 50.0
    }
   },
   "database": {
-   "checkedAt": "2026-12-10T14:37:20Z",
+   "checkedAt": "2026-12-11T07:41:00Z",
    "name": "Partnership database",
-   "note": "Not verified while the application is unavailable.",
-   "state": "unknown",
+   "note": "",
+   "state": "operational",
    "uptime30": {
-    "checks": 17,
+    "checks": 18,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 17,
+    "checks": 18,
     "percent": 100.0
    }
   },
   "website": {
-   "checkedAt": "2026-12-10T14:37:20Z",
+   "checkedAt": "2026-12-11T07:41:00Z",
    "name": "Website (jgdesk.com)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 49,
+    "checks": 50,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 49,
+    "checks": 50,
     "percent": 100.0
    }
   }
@@ -113,14 +113,18 @@
   {
    "from": "2026-12-09T21:22:37Z",
    "to": "2026-12-10T14:35:45Z"
+  },
+  {
+   "from": "2026-12-10T14:37:20Z",
+   "to": "2026-12-11T07:40:25Z"
   }
  ],
- "generatedAt": "2026-12-10T14:37:20Z",
+ "generatedAt": "2026-12-11T07:41:00Z",
  "intervalHours": 3,
  "notMonitored": [
   "Company directory",
   "Agent worker"
  ],
- "overall": "outage",
+ "overall": "operational",
  "staleAfterHours": 12
 }

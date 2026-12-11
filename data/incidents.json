@@ -2,18 +2,22 @@
  "incidents": [
   {
    "automatic": true,
-   "closedAt": null,
+   "closedAt": "2026-12-11T07:41:01Z",
    "components": [
     "application"
    ],
    "createdAt": "2026-12-01T05:55:44Z",
    "number": 8,
-   "state": "open",
+   "state": "resolved",
    "title": "Outage: Acquisition OS application",
    "updates": [
     {
      "at": "2026-12-01T05:55:44Z",
      "text": "The monitor detected an outage and will post here when it recovers."
+    },
+    {
+     "at": "2026-12-11T07:41:00Z",
+     "text": "Recovered. Acquisition OS application is operational as of 2026-12-11T07:41:00Z."
     }
    ]
   }

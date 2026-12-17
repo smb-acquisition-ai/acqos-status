@@ -122,13 +122,14 @@ class RunTests(StubCase):
         status = self.run_once()
         self.assertEqual(status['overall'], 'outage')
         self.assertEqual(self.sleeps, [30, 60])  # failure confirmed over three attempts
-        self.assertEqual(self.titles('open'), ['Outage: Acquisition OS application'])
+        self.assertEqual(self.titles('open'), ['ACQOS DOWN: Acquisition OS application'])
         self.stub.mode = 'healthy'
         self.sleeps.clear()
         status = self.run_once()
         self.assertEqual(status['components']['application']['state'], 'operational')
         self.assertEqual(self.sleeps, [30])  # recovery confirmed by a second check
         self.assertEqual(self.titles('open'), [])
+        self.assertEqual(self.titles('closed'), ['ACQOS RECOVERED: Acquisition OS application'])
         published = json.loads((self.dir / 'data' / 'incidents.json').read_text())
         self.assertEqual(published['incidents'][0]['state'], 'resolved')
         self.assertIn('Recovered.', published['incidents'][0]['updates'][-1]['text'])
@@ -153,7 +154,7 @@ class RunTests(StubCase):
             status = self.run_once()
         self.assertEqual(status['components']['application']['state'], 'unknown')
         self.assertEqual(status['components']['application']['note'], 'The monitor could not verify this component.')
-        self.assertEqual(self.titles('open'), ['Monitoring cannot verify the application'])
+        self.assertEqual(self.titles('open'), ['ACQOS MONITOR PROBLEM: cannot verify the application'])
         self.assertEqual(json.loads((self.dir / 'data' / 'incidents.json').read_text())['incidents'], [])
         status = self.run_once()
         self.assertEqual(status['components']['application']['state'], 'operational')
@@ -165,7 +166,7 @@ class RunTests(StubCase):
         self.assertEqual(self.titles(), [])
         status = self.run_once(hours=13)
         self.assertEqual(len(status['gaps']), 1)
-        self.assertIn('Monitoring gap: no checks for 13 hours', self.titles('closed'))
+        self.assertIn('ACQOS MONITOR GAP: no checks for 13 hours', self.titles('closed'))
         history = (self.dir / 'data' / 'history.jsonl').read_text().splitlines()
         self.assertEqual(len(history), 3)
 
@@ -197,7 +198,7 @@ class RunTests(StubCase):
         self.stub.mode = 'tunnel_down'
         status = self.run_once()
         self.assertEqual(status['components']['application']['state'], 'maintenance')
-        self.assertNotIn('Outage: Acquisition OS application', self.titles())
+        self.assertNotIn('ACQOS DOWN: Acquisition OS application', self.titles())
 
     def test_uptime_needs_real_samples(self):
         status = self.run_once()

@@ -200,14 +200,15 @@ def sync_incidents(store, state, results, active_maintenance, at, log):
         number = open_auto.get(name)
         if result.state == OUTAGE and number is None and name not in active_maintenance:
             number = store.open_incident(
-                'Outage: %s' % COMPONENTS[name],
+                'ACQOS DOWN: %s' % COMPONENTS[name],
                 'The monitor detected an outage and will post here when it recovers.\n\nComponents: %s'
                 % name, ['incident', 'auto'])
             if number is not None:
                 open_auto[name] = number
                 log('incident opened for %s' % name)
         elif result.state == OPERATIONAL and number is not None:
-            if store.resolve(number, 'Recovered. %s is operational as of %s.' % (COMPONENTS[name], iso(at))):
+            if store.resolve(number, 'Recovered. %s is operational as of %s.' % (COMPONENTS[name], iso(at)),
+                             title='ACQOS RECOVERED: %s' % COMPONENTS[name]):
                 del open_auto[name]
                 log('incident resolved for %s' % name)
     # Monitoring identity problems: one internal issue, never an outage.
@@ -216,7 +217,7 @@ def sync_incidents(store, state, results, active_maintenance, at, log):
     number = state.get('open_monitoring_auth')
     if auth_failed and number is None:
         state['open_monitoring_auth'] = store.open_incident(
-            'Monitoring cannot verify the application',
+            'ACQOS MONITOR PROBLEM: cannot verify the application',
             'The monitoring identity was rejected (%s). The application may be healthy; '
             'its status shows as unknown until the monitoring credential works again.\n\nDetected: %s'
             % ({'auth_rejected_edge': 'at the sign-in layer', 'edge_blocked': 'by edge security rules'}
@@ -224,7 +225,8 @@ def sync_incidents(store, state, results, active_maintenance, at, log):
             ['monitoring'])
         log('monitoring authentication issue opened')
     elif not auth_failed and number is not None and auth is not None and auth.state != UNKNOWN:
-        if store.resolve(number, 'Monitoring credential accepted again as of %s.' % iso(at)):
+        if store.resolve(number, 'Monitoring credential accepted again as of %s.' % iso(at),
+                         title='ACQOS MONITOR FIXED: application checks work again'):
             state['open_monitoring_auth'] = None
         log('monitoring authentication issue resolved')
 
@@ -236,7 +238,7 @@ def record_gap(store, state, previous_time, at, log):
     if gap <= timedelta(hours=STALE_HOURS):
         return None
     store.open_incident(
-        'Monitoring gap: no checks for %d hours' % (gap.total_seconds() // 3600),
+        'ACQOS MONITOR GAP: no checks for %d hours' % (gap.total_seconds() // 3600),
         'No monitoring checks ran between %s and %s. Status for that period is unknown; '
         'uptime excludes it.' % (previous_time, iso(at)), ['monitoring', 'gap'], close=True)
     log('monitoring gap recorded')

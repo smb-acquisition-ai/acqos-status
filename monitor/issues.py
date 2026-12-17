@@ -112,7 +112,11 @@ class GitHubStore:
                        {'state': 'closed', 'state_reason': 'completed'})
         return issue['number']
 
-    def resolve(self, number, comment):
+    def resolve(self, number, comment, title=None):
+        # Rename first: GitHub's email for the comment uses the current title,
+        # so the recovery email's subject says RECOVERED rather than DOWN.
+        if title:
+            self._call('PATCH', '/repos/%s/issues/%d' % (self.repository, number), {'title': self.prefix + title})
         self._call('POST', '/repos/%s/issues/%d/comments' % (self.repository, number), {'body': comment})
         self._call('PATCH', '/repos/%s/issues/%d' % (self.repository, number),
                    {'state': 'closed', 'state_reason': 'completed'})
@@ -148,7 +152,7 @@ class MemoryStore:
         self.log('would open issue: %s' % title)
         return number
 
-    def resolve(self, number, comment):
+    def resolve(self, number, comment, title=None):
         if number not in self.issues:  # Opened by an earlier local process.
             self.log('would resolve issue %d' % number)
             return
@@ -156,6 +160,8 @@ class MemoryStore:
         self.comments[number].append({'body': comment, 'created_at': now, 'user': {'login': BOT},
                                       'author_association': 'NONE'})
         self.issues[number].update(state='closed', closed_at=now)
+        if title:
+            self.issues[number]['title'] = title
         self.log('would resolve issue %d' % number)
 
     def published(self):

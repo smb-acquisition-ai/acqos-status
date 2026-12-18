@@ -1,58 +1,58 @@
 {
  "components": {
   "access": {
-   "checkedAt": "2026-12-18T05:37:15Z",
+   "checkedAt": "2026-12-18T12:59:53Z",
    "name": "Sign-in (Cloudflare Access)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 63,
+    "checks": 64,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 63,
+    "checks": 64,
     "percent": 100.0
    }
   },
   "application": {
-   "checkedAt": "2026-12-18T05:37:15Z",
+   "checkedAt": "2026-12-18T12:59:53Z",
    "name": "Acquisition OS application",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 49,
-    "percent": 63.27
+    "checks": 50,
+    "percent": 64.0
    },
    "uptime90": {
-    "checks": 49,
-    "percent": 63.27
+    "checks": 50,
+    "percent": 64.0
    }
   },
   "database": {
-   "checkedAt": "2026-12-18T05:37:15Z",
+   "checkedAt": "2026-12-18T12:59:53Z",
    "name": "Partnership database",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 31,
+    "checks": 32,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 31,
+    "checks": 32,
     "percent": 100.0
    }
   },
   "website": {
-   "checkedAt": "2026-12-18T05:37:15Z",
+   "checkedAt": "2026-12-18T12:59:53Z",
    "name": "Website (jgdesk.com)",
    "note": "",
    "state": "operational",
    "uptime30": {
-    "checks": 63,
+    "checks": 64,
     "percent": 100.0
    },
    "uptime90": {
-    "checks": 63,
+    "checks": 64,
     "percent": 100.0
    }
   }
@@ -147,7 +147,7 @@
    "to": "2026-12-16T08:42:05Z"
   }
  ],
- "generatedAt": "2026-12-18T05:37:15Z",
+ "generatedAt": "2026-12-18T12:59:53Z",
  "intervalHours": 3,
  "notMonitored": [
   "Company directory",
